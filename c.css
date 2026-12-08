@@ -1,0 +1,134 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 140vh; /* Ensures vertical scrolling even with short content */
+  background-color: #FCFBE3;
+  color: #1F2421;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: clip;
+}
+
+header {
+  padding: 15px 20px;
+  background-color: #3B6E6C;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+nav ul {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav ul li a {
+  color: #FCFBE3;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+nav ul li a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+main {
+  color: #1F2421;
+  padding: 20px;
+  background-color: #FCFBE3;
+  min-height: 85vh;
+}
+
+p {
+  text-align: justify;
+  line-height: 1.6;
+}
+
+a {
+  color: #3B6E6C;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+a:hover {
+  color: #E02816;
+  text-decoration: underline;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+  margin-top: 10px;
+}
+
+.column1 {
+  flex: 1 1 35%;
+  min-width: 260px;
+  padding: 15px;
+  background-color: #FFFDF0;
+  border-left: 5px solid #B89B54;
+}
+
+.column2 {
+  flex: 1 1 60%;
+  min-width: 280px;
+  padding: 20px;
+  background-color: #FFFDF0;
+  border-left: 5px solid #3B6E6C;
+}
+
+table {
+  border: 4px solid #3B6E6C;
+  border-collapse: collapse;
+  width: 50%;
+  min-width: 280px;
+  text-align: center;
+  background-color: #FFFFFF;
+}
+
+th {
+  border: 2px solid #3B6E6C;
+  padding: 8px;
+  background-color: #B89B54;
+  color: #1F2421;
+}
+
+td {
+  border: 1px solid #B89B54;
+  padding: 8px;
+  color: #1F2421;
+}
+
+footer {
+  padding: 20px;
+  margin-top: 24px;
+  margin-bottom: 0;
+  background-color: #E02816;
+}
+
+#footer_paragraph {
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+  color: #FFFFFF;
+}

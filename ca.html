@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creativity AI - Your Creative Partner</title>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        creative: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'gradient-x': 'gradient-x 6s ease infinite',
+                    },
+                    keyframes: {
+                        'gradient-x': {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Marked.js for Markdown Rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    
+    <!-- Highlight.js for Code Syntax Highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <!-- FontAwesome for Crisp UI Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Custom Scrollbar for sleek look */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.3);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(156, 163, 175, 0.5);
+        }
+
+        /* Markdown Content Typography Styling */
+        .prose-custom p {
+            margin-bottom: 0.85rem;
+            line-height: 1.65;
+        }
+        .prose-custom p:last-child {
+            margin-bottom: 0;
+        }
+        .prose-custom h1, .prose-custom h2, .prose-custom h3 {
+            font-weight: 600;
+            margin-top: 1.25rem;
+            margin-bottom: 0.6rem;
+            line-height: 1.3;
+        }
+        .prose-custom h1 { font-size: 1.4rem; }
+        .prose-custom h2 { font-size: 1.2rem; }
+        .prose-custom h3 { font-size: 1.05rem; }
+        .prose-custom ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+            margin-bottom: 0.85rem;
+        }
+        .prose-custom ol {
+            list-style-type: decimal;
+            padding-left: 1.5rem;
+            margin-bottom: 0.85rem;
+        }
+        .prose-custom li {
+            margin-bottom: 0.35rem;
+            line-height: 1.6;
+        }
+        .prose-custom blockquote {
+            border-left: 3px solid #8b5cf6;
+            padding-left: 1rem;
+            font-style: italic;
+            opacity: 0.85;
+            margin: 0.85rem 0;
+        }
+        .prose-custom code:not(pre code) {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85em;
+            padding: 0.15rem 0.4rem;
+            border-radius: 0.375rem;
+            background-color: rgba(139, 92, 246, 0.15);
+            color: #a78bfa;
+        }
+        html:not(.dark) .prose-custom code:not(pre code) {
+            background-color: rgba(124, 58, 237, 0.1);
+            color: #6d28d9;
+        }
+        .prose-custom pre {
+            margin: 1rem 0;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            background-color: #1e1e24 !important;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .prose-custom pre code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            padding: 1rem !important;
+            display: block;
+            overflow-x: auto;
+        }
+        .prose-custom a {
+            color: #8b5cf6;
+            text-decoration: underline;
+        }
+        .prose-custom table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+        .prose-custom th, .prose-custom td {
+            border: 1px solid rgba(156, 163, 175, 0.25);
+            padding: 0.5rem 0.75rem;
+            text-align: left;
+        }
+        .prose-custom th {
+            background-color: rgba(139, 92, 246, 0.1);
+            font-weight: 600;
+        }
+
+        /* Sparkle Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Typing indicator dots */
+        .typing-dot {
+            animation: typingBounce 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-[#0f1117] dark:text-slate-100 font-sans antialiased selection:bg-creative-500 selection:text-white transition-colors duration-200 overflow-hidden h-screen flex">
+    <header>
+    <nav>
+            <ul>
+                <li><a href="index.html">home</a></li>
+                <li><a href="a.html">about job</a></li>
+                <li><a href="p.html">plans</a></li>
+                <li><a href="s.html">salary and working hours</a></li>
+                <li><a href="t.html">terms and conditions</a></li>
+                <li><a href="m.html">more tools</a></li>
+                <li><a href="cl.html">creativity labs</a></li>
+                <li><a href="ca.html">creativity ai</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-30 hidden md:hidden transition-opacity"></div>
+
+    <!-- Left Sidebar (Chat History & Settings) -->
+    <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-40 w-72 bg-white dark:bg-[#161922] border-r border-slate-200 dark:border-slate-800/80 flex flex-col transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out shrink-0">
+        
+        <!-- Sidebar Top: Brand & New Chat -->
+        <div class="p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-500 via-creative-500 to-pink-500 flex items-center justify-center text-white shadow-md shadow-creative-500/20">
+                        <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
+                    </div>
+                    <span class="font-bold text-lg tracking-tight">Creativity <span class="gradient-text">AI</span></span>
+                </div>
+                <button onclick="toggleSidebar()" class="md:hidden p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <button onclick="startNewChat()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-[#1f2430] dark:hover:bg-[#282e3d] text-slate-800 dark:text-slate-100 font-medium text-sm flex items-center gap-3 transition-all border border-slate-200/80 dark:border-slate-700/60 shadow-xs group">
+                <i class="fa-solid fa-plus text-creative-500 group-hover:rotate-90 transition-transform duration-200"></i>
+                <span>New Creative Session</span>
+            </button>
+        </div>
+
+        <!-- Chat History List -->
+        <div class="flex-1 overflow-y-auto px-3 py-2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-2">Recent Sparks</div>
+            <div id="historyList" class="flex flex-col gap-1">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+
+        <!-- Sidebar Bottom: Persona & Theme Controls -->
+        <div class="p-3 border-t border-slate-200 dark:border-slate-800/80 flex flex-col gap-2">
+            <!-- Creative Persona Selector -->
+            <div class="px-2 py-1.5">
+                <label for="personaSelect" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5">
+                    <i class="fa-solid fa-masks-theater mr-1 text-creative-500"></i> Creative Mode
+                </label>
+                <select id="personaSelect" onchange="updatePersona()" class="w-full text-xs font-medium rounded-xl bg-slate-100 dark:bg-[#1f2430] border border-slate-200 dark:border-slate-700/70 px-3 py-2 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-creative-500">
+                    <option value="visionary">✨ Visionary Partner (Balanced)</option>
+                    <option value="storyteller">📖 Master Storyteller (Narrative)</option>
+                    <option value="designer">🎨 Design & Brand Strategist</option>
+                    <option value="coder">💻 Creative Technologist (Code)</option>
+                </select>
+            </div>
+
+            <div class="flex items-center justify-between px-2 pt-1">
+                <button onclick="toggleTheme()" class="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-creative-500 dark:hover:text-creative-400 py-2 px-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">
+                    <i id="themeIcon" class="fa-solid fa-sun text-amber-400"></i>
+                    <span id="themeText">Light Mode</span>
+                </button>
+                <button onclick="openMemoryModal()" class="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-creative-500 dark:hover:text-creative-400 py-2 px-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-brain text-creative-500"></i>
+                    <span>Memory</span>
+                    <span id="sidebarMemoryBadge" class="px-1.5 py-0.2 rounded-full text-[10px] font-semibold bg-creative-500/15 text-creative-600 dark:text-creative-300">0</span>
+                </button>
+                <button onclick="openApiKeyModal()" title="Website Hosting & API Key Settings" class="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-creative-500 dark:hover:text-creative-400 py-2 px-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-solid fa-key text-amber-500"></i>
+                </button>
+                <button onclick="clearAllHistory()" title="Clear all chats" class="text-xs text-slate-400 hover:text-rose-500 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors">
+                    <i class="fa-regular fa-trash-can"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Chat Workspace -->
+    <main class="flex-1 flex flex-col h-full relative min-w-0">
+        
+        <!-- Top Header Bar -->
+        <header class="h-14 border-b border-slate-200/70 dark:border-slate-800/60 bg-white/80 dark:bg-[#0f1117]/80 backdrop-blur-md flex items-center justify-between px-4 shrink-0 z-20">
+            <div class="flex items-center gap-3 min-w-0">
+                <button onclick="toggleSidebar()" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="flex items-center gap-2 min-w-0">
+                    <h1 id="currentChatTitle" class="font-semibold text-sm sm:text-base truncate max-w-[140px] sm:max-w-xs">New Creative Session</h1>
+                    <button id="memoryActivePill" onclick="openMemoryModal()" title="Click to inspect cross-chat memory" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20 transition-colors shrink-0">
+                        <span id="memoryActiveDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span id="memoryActiveSummary">Memory Active (0 past chats & 0 memories)</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button id="headerMemoryBtn" onclick="openMemoryModal()" title="Saved Cross-Chat Memories" class="relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-creative-600 dark:hover:text-creative-300 bg-slate-100/80 dark:bg-[#161922] hover:bg-creative-500/10 border border-slate-200/80 dark:border-slate-800 transition-all">
+                    <i id="headerMemoryIcon" class="fa-solid fa-brain text-creative-500"></i>
+                    <span class="hidden sm:inline">Memory</span>
+                    <span id="headerMemoryBadge" class="px-1.5 py-0.2 rounded-full text-[10px] font-semibold bg-creative-500/15 text-creative-600 dark:text-creative-300">0</span>
+                </button>
+                <button onclick="openApiKeyModal()" title="API Key Settings (For Website Hosting)" class="p-2 rounded-xl text-slate-500 hover:text-amber-500 dark:text-slate-400 dark:hover:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-sm relative">
+                    <i class="fa-solid fa-key"></i>
+                    <span id="apiKeyStatusDot" class="hidden absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                </button>
+                <button onclick="exportCurrentChat()" title="Copy conversation" class="p-2 rounded-xl text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-sm">
+                    <i class="fa-regular fa-copy"></i>
+                </button>
+                <button onclick="startNewChat()" title="New Chat" class="p-2 rounded-xl text-slate-500 hover:text-creative-500 dark:text-slate-400 dark:hover:text-creative-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-sm">
+                    <i class="fa-regular fa-pen-to-square"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Scrollable Message Container -->
+        <div id="chatContainer" class="flex-1 overflow-y-auto px-4 sm:px-6 py-6 scroll-smooth">
+            <div class="max-w-3xl mx-auto flex flex-col gap-6 pb-4">
+                
+                <!-- Welcome / Empty State Hero -->
+                <div id="welcomeScreen" class="flex flex-col items-center justify-center text-center my-auto pt-6 sm:pt-12 pb-6 animate-fade-in">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-500 via-creative-500 to-pink-500 p-[2px] mb-6 shadow-xl shadow-creative-500/20">
+                        <div class="w-full h-full bg-white dark:bg-[#0f1117] rounded-2xl flex items-center justify-center">
+                            <i class="fa-solid fa-sparkles text-2xl gradient-text"></i>
+                        </div>
+                    </div>
+                    
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
+                        Hello, Creator. <br class="sm:hidden" />
+                        <span class="gradient-text">What shall we imagine?</span>
+                    </h2>
+                    <p class="text-slate-500 dark:text-slate-400 max-w-lg text-sm sm:text-base mb-8 leading-relaxed">
+                        I'm <strong>Creativity AI</strong>—designed to brainstorm bold ideas, craft vivid stories, architect code, and elevate your creative projects.
+                    </p>
+
+                    <!-- Suggestion Chips Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-2xl text-left">
+                        <button onclick="useSuggestion('Brainstorm a sci-fi story set on a tidal-locked ocean planet where cities float on giant bioluminescent kelp rafts.')" class="p-4 rounded-2xl bg-white dark:bg-[#161922] hover:bg-slate-100/80 dark:hover:bg-[#1e222e] border border-slate-200/80 dark:border-slate-800 hover:border-creative-400/50 dark:hover:border-creative-500/50 transition-all group shadow-xs">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-xs font-semibold text-blue-500 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-rocket"></i> Worldbuilding
+                                </span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                            </div>
+                            <p class="text-sm font-medium text-slate-700 dark:text-slate-200">Brainstorm a sci-fi story</p>
+                            <p class="text-xs text-slate-400 mt-0.5 line-clamp-1">Floating cities on a tidal-locked ocean world</p>
+                        </button>
+
+                        <button onclick="useSuggestion('Design a brand identity for an eco-friendly specialty coffee roaster called \'Solaris Brew\', including color palette hex codes, typography, and tagline.')" class="p-4 rounded-2xl bg-white dark:bg-[#161922] hover:bg-slate-100/80 dark:hover:bg-[#1e222e] border border-slate-200/80 dark:border-slate-800 hover:border-creative-400/50 dark:hover:border-creative-500/50 transition-all group shadow-xs">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-xs font-semibold text-creative-500 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-palette"></i> Brand Studio
+                                </span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                            </div>
+                            <p class="text-sm font-medium text-slate-700 dark:text-slate-200">Design a brand identity</p>
+                            <p class="text-xs text-slate-400 mt-0.5 line-clamp-1">Colors, typography & voice for an eco coffee brand</p>
+                        </button>
+
+                        <button onclick="useSuggestion('Write a vivid, rhythmic poem about space exploration and the quiet wonder of looking back at Earth from Saturn\'s rings.')" class="p-4 rounded-2xl bg-white dark:bg-[#161922] hover:bg-slate-100/80 dark:hover:bg-[#1e222e] border border-slate-200/80 dark:border-slate-800 hover:border-creative-400/50 dark:hover:border-creative-500/50 transition-all group shadow-xs">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-xs font-semibold text-pink-500 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-feather-pointed"></i> Poetry & Verse
+                                </span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                            </div>
+                            <p class="text-sm font-medium text-slate-700 dark:text-slate-200">Write a poem about space</p>
+                            <p class="text-xs text-slate-400 mt-0.5 line-clamp-1">Looking back at Earth from Saturn's icy rings</p>
+                        </button>
+
+                        <button onclick="useSuggestion('Generate a creative 20-minute bodyweight workout themed like a stealth parkour training session, with fun names for each exercise.')" class="p-4 rounded-2xl bg-white dark:bg-[#161922] hover:bg-slate-100/80 dark:hover:bg-[#1e222e] border border-slate-200/80 dark:border-slate-800 hover:border-creative-400/50 dark:hover:border-creative-500/50 transition-all group shadow-xs">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-xs font-semibold text-emerald-500 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-bolt"></i> Gamified Fitness
+                                </span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                            </div>
+                            <p class="text-sm font-medium text-slate-700 dark:text-slate-200">Generate a creative workout</p>
+                            <p class="text-xs text-slate-400 mt-0.5 line-clamp-1">20-minute stealth parkour bodyweight routine</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Messages Feed -->
+                <div id="messagesList" class="flex flex-col gap-6">
+                    <!-- Dynamic messages inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Input Area -->
+        <div class="p-3 sm:p-4 bg-gradient-to-t from-slate-50 via-slate-50 to-transparent dark:from-[#0f1117] dark:via-[#0f1117] dark:to-transparent shrink-0">
+            <div class="max-w-3xl mx-auto">
+                <!-- Quick Spark Bar (visible during active chats) -->
+                <div id="quickChipsBar" class="hidden flex items-center gap-2 overflow-x-auto pb-2.5 no-scrollbar">
+                    <button onclick="useSuggestion('Give me 3 wildly unexpected plot twists for this.')" class="shrink-0 text-xs py-1.5 px-3 rounded-full bg-white dark:bg-[#161922] border border-slate-200 dark:border-slate-800 hover:border-creative-500 text-slate-600 dark:text-slate-300 transition-colors">
+                        ✨ Unexpected twists
+                    </button>
+                    <button onclick="useSuggestion('Make it more vivid, sensory, and poetic.')" class="shrink-0 text-xs py-1.5 px-3 rounded-full bg-white dark:bg-[#161922] border border-slate-200 dark:border-slate-800 hover:border-creative-500 text-slate-600 dark:text-slate-300 transition-colors">
+                        🎨 More vivid & poetic
+                    </button>
+                    <button onclick="useSuggestion('Turn this concept into a structured action plan.')" class="shrink-0 text-xs py-1.5 px-3 rounded-full bg-white dark:bg-[#161922] border border-slate-200 dark:border-slate-800 hover:border-creative-500 text-slate-600 dark:text-slate-300 transition-colors">
+                        📋 Action plan
+                    </button>
+                    <button onclick="useSuggestion('Write working code to bring this idea to life.')" class="shrink-0 text-xs py-1.5 px-3 rounded-full bg-white dark:bg-[#161922] border border-slate-200 dark:border-slate-800 hover:border-creative-500 text-slate-600 dark:text-slate-300 transition-colors">
+                        💻 Build with code
+                    </button>
+                </div>
+
+                <!-- Main Prompt Input Box -->
+                <div class="relative flex items-end gap-2 bg-white dark:bg-[#161922] rounded-2xl border border-slate-300/90 dark:border-slate-700/80 focus-within:border-creative-500 dark:focus-within:border-creative-500 focus-within:ring-2 focus-within:ring-creative-500/20 shadow-lg shadow-slate-200/40 dark:shadow-black/30 p-2 transition-all">
+                    <button onclick="inspireMe()" title="Random Creative Prompt" class="p-2.5 rounded-xl text-slate-400 hover:text-creative-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0">
+                        <i class="fa-solid fa-dice"></i>
+                    </button>
+                    
+                    <textarea 
+                        id="promptInput" 
+                        rows="1" 
+                        placeholder="Ask Creativity AI anything..." 
+                        class="w-full max-h-40 bg-transparent border-0 focus:ring-0 resize-none py-2.5 px-1 text-sm sm:text-base text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none leading-relaxed"
+                        oninput="autoResizeTextarea(this)"
+                        onkeydown="handleKeyDown(event)"
+                    ></textarea>
+
+                    <button 
+                        id="sendBtn"
+                        onclick="sendMessage()" 
+                        class="p-2.5 w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-creative-600 to-pink-600 hover:opacity-90 disabled:opacity-40 text-white flex items-center justify-center transition-all shrink-0 shadow-md shadow-creative-500/20"
+                    >
+                        <i id="sendIcon" class="fa-solid fa-paper-plane text-sm"></i>
+                    </button>
+                </div>
+                <div class="text-center mt-2">
+                    <p class="text-[11px] text-slate-400 dark:text-slate-500">
+                        Creativity AI can make mistakes. Verify important details & unleash your imagination.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Custom Toast Notification Container -->
+    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2">
+        <i id="toastIcon" class="fa-solid fa-check-circle text-emerald-400 dark:text-emerald-600"></i>
+        <span id="toastMessage">Copied to clipboard!</span>
+    </div>
+
+    <!-- Saved Memories Management Modal -->
+    <div id="memoryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs transition-opacity">
+        <div class="bg-white dark:bg-[#161922] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+            <!-- Modal Header -->
+            <div class="px-5 py-4 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-creative-500/15 text-creative-500 flex items-center justify-center">
+                        <i class="fa-solid fa-brain text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-base text-slate-800 dark:text-slate-100">Saved Cross-Chat Memories</h3>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Creativity AI remembers these details across all sessions</p>
+                    </div>
+                </div>
+                <button onclick="closeMemoryModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Memory Toggle & Manual Input -->
+            <div class="p-4 bg-slate-50/70 dark:bg-[#12141c] border-b border-slate-200/80 dark:border-slate-800 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-medium text-slate-700 dark:text-slate-200">Cross-Chat Memory</span>
+                        <span id="memoryStatusPill" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Active</span>
+                    </div>
+                    <button id="memoryToggleBtn" onclick="toggleMemoryEnabled()" class="w-11 h-6 rounded-full bg-creative-600 relative transition-colors focus:outline-none">
+                        <span id="memoryToggleKnob" class="block w-4 h-4 rounded-full bg-white shadow-xs transform translate-x-6 transition-transform"></span>
+                    </button>
+                </div>
+
+                <!-- Indexed Past Chats Indicator -->
+                <div id="indexedChatsBanner" class="px-3 py-2 rounded-xl bg-white dark:bg-[#1a1e29] border border-slate-200/80 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                    <span><i class="fa-solid fa-clock-rotate-left text-creative-500 mr-1.5"></i>Full transcripts from up to 10 recent chats are automatically remembered.</span>
+                    <span id="indexedChatsCountBadge" class="font-semibold text-creative-600 dark:text-creative-300 shrink-0 ml-2">0 chats</span>
+                </div>
+
+                <!-- Add Custom Memory Form -->
+                <div class="flex gap-2">
+                    <input 
+                        id="customMemoryInput" 
+                        type="text" 
+                        placeholder="Add a memory (e.g., 'I'm writing a fantasy trilogy')..." 
+                        onkeydown="if(event.key === 'Enter') addManualMemory()"
+                        class="flex-1 text-xs sm:text-sm rounded-xl bg-white dark:bg-[#1a1e29] border border-slate-200 dark:border-slate-700/80 px-3 py-2 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-creative-500"
+                    />
+                    <button onclick="addManualMemory()" class="px-3.5 py-2 rounded-xl bg-creative-600 hover:bg-creative-700 text-white text-xs font-medium transition-colors shrink-0 shadow-xs">
+                        <i class="fa-solid fa-plus mr-1"></i> Add
+                    </button>
+                </div>
+            </div>
+
+            <!-- Memories List -->
+            <div id="memoryListContainer" class="flex-1 overflow-y-auto p-4 flex flex-col gap-2.5">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Modal Footer with Backup & Restore -->
+            <div class="px-5 py-3 border-t border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-[#12141c] flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                    <button onclick="exportMemoryBackup()" title="Download backup JSON of all chats and memories" class="text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-creative-500 py-1.5 px-2.5 rounded-xl bg-white dark:bg-[#1a1e29] border border-slate-200 dark:border-slate-700/80 transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-download"></i> Export Backup
+                    </button>
+                    <button onclick="triggerImportBackup()" title="Restore chats and memories from JSON backup" class="text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-creative-500 py-1.5 px-2.5 rounded-xl bg-white dark:bg-[#1a1e29] border border-slate-200 dark:border-slate-700/80 transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-upload"></i> Import
+                    </button>
+                    <input type="file" id="importBackupInput" accept=".json,application/json" class="hidden" onchange="handleImportBackup(event)" />
+                    <button onclick="clearAllMemories()" title="Clear saved memory facts" class="text-xs font-medium text-rose-500 hover:text-rose-600 py-1.5 px-2 rounded-xl hover:bg-rose-500/10 transition-colors flex items-center gap-1">
+                        <i class="fa-regular fa-trash-can"></i> Clear
+                    </button>
+                </div>
+                <button onclick="closeMemoryModal()" class="px-4 py-1.5 rounded-xl bg-creative-600 hover:bg-creative-700 text-xs font-medium text-white transition-colors">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Website Hosting & API Key Modal -->
+    <div id="apiKeyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs transition-opacity">
+        <div class="bg-white dark:bg-[#161922] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center">
+                        <i class="fa-solid fa-key text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-base text-slate-800 dark:text-slate-100">Gemini API Key Settings</h3>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Required when hosting on your own website</p>
+                    </div>
+                </div>
+                <button onclick="closeApiKeyModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-5 flex flex-col gap-3">
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    In preview mode, Creativity AI connects automatically. When hosting this HTML file on your own website, paste a free <strong>Google Gemini API Key</strong> below (stored locally in your browser's <code class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px]">localStorage</code>).
+                </p>
+                <div>
+                    <label for="customApiKeyInput" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Google Gemini API Key</label>
+                    <input 
+                        id="customApiKeyInput" 
+                        type="password" 
+                        placeholder="AIzaSy..." 
+                        class="w-full text-xs sm:text-sm rounded-xl bg-slate-50 dark:bg-[#1a1e29] border border-slate-200 dark:border-slate-700/80 px-3 py-2.5 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-creative-500 font-mono"
+                    />
+                </div>
+                <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-xs text-creative-500 hover:underline inline-flex items-center gap-1 w-fit">
+                    <span>Get a free API key from Google AI Studio</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+            </div>
+
+            <div class="px-5 py-3 border-t border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-[#12141c] flex items-center justify-between">
+                <button onclick="clearCustomApiKey()" class="text-xs font-medium text-rose-500 hover:text-rose-600 py-1.5 px-2.5 rounded-xl hover:bg-rose-500/10 transition-colors">
+                    Remove Key
+                </button>
+                <div class="flex items-center gap-2">
+                    <button onclick="closeApiKeyModal()" class="px-3.5 py-1.5 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-medium text-slate-800 dark:text-slate-200 transition-colors">
+                        Cancel
+                    </button>
+                    <button onclick="saveCustomApiKey()" class="px-4 py-1.5 rounded-xl bg-creative-600 hover:bg-creative-700 text-xs font-medium text-white transition-colors">
+                        Save Key
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. STATE MANAGEMENT & CONFIGURATION
+        // ==========================================
+        const apiKey = ""; // Runtime environment automatically supplies key when hosted in Canvas
+        const GEMINI_MODEL = "gemini-3-flash-preview";
+        const SESSIONS_STORAGE_KEY = "creativity_ai_sessions";
+        const LEGACY_STATE_KEY = "creativity_ai_state";
+        const MEMORIES_STORAGE_KEY = "creativity_ai_memories";
+        const CUSTOM_API_KEY_STORAGE = "creativity_ai_custom_api_key";
+
+        const PERSONAS = {
+            visionary: "You are Creativity AI, an imaginative, insightful, and eloquent creative partner. Help users brainstorm, write, design, and solve problems with originality, warmth, and clear markdown structure.",
+            storyteller: "You are Creativity AI in Master Storyteller mode. Craft immersive narratives, rich sensory descriptions, compelling characters, and evocative prose. Format responses cleanly with markdown.",
+            designer: "You are Creativity AI in Design & Brand Strategist mode. Think in terms of visual aesthetics, color theory (provide hex codes), typography, user experience, and memorable brand storytelling.",
+            coder: "You are Creativity AI in Creative Technologist mode. Build elegant, well-commented, innovative code solutions, interactive web experiments, and clean software architectures."
+        };
+
+        const RANDOM_SPARKS = [
+            "Invent a new board game where players are rival cloud-sculptors shaping the weather over a tiny island.",
+            "Write a short monologue from the perspective of the first coffee machine installed on a Mars colony.",
+            "Create a 5-track concept album outline about a time traveler who keeps missing their stop by 10 years.",
+            "Design a cozy, futuristic treehouse library using sustainable bioluminescent materials.",
+            "Write a clean Python or JavaScript algorithm that generates procedural haikus about nature."
+        ];
+
+        let state = {
+            chats: [],
+            currentChatId: null,
+            persona: 'visionary',
+            isGenerating: false,
+            theme: 'dark',
+            memories: [],
+            memoryEnabled: true,
+            customApiKey: ''
+        };
+
+        function getEffectiveApiKey() {
+            return (state.customApiKey && state.customApiKey.trim()) ? state.customApiKey.trim() : apiKey;
+        }
+
+        // ==========================================
+        // 2. INITIALIZATION & MARKED SETUP
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            configureMarked();
+            loadFromLocalStorage();
+            applyTheme(state.theme);
+            updateApiKeyUI();
+            updateMemoryUI();
+            renderHistorySidebar();
+
+            if (state.chats.length > 0) {
+                loadChat(state.chats[0].id);
+            } else {
+                startNewChat(false);
+            }
+        });
+
+        function configureMarked() {
+            const renderer = new marked.Renderer();
+            renderer.code = function(codeOrObj, lang) {
+                // Support both newer marked token objects and older string signature
+                const text = typeof codeOrObj === 'object' ? codeOrObj.text : codeOrObj;
+                const language = (typeof codeOrObj === 'object' ? codeOrObj.lang : lang) || 'plaintext';
+                
+                let highlighted = text;
+                if (window.hljs) {
+                    try {
+                        if (language && hljs.getLanguage(language)) {
+                            highlighted = hljs.highlight(text, { language }).value;
+                        } else {
+                            highlighted = hljs.highlightAuto(text).value;
+                        }
+                    } catch (e) {
+                        highlighted = escapeHtml(text);
+                    }
+                } else {
+                    highlighted = escapeHtml(text);
+                }
+
+                const encodedCode = encodeURIComponent(text);
+                return `
+                    <div class="code-block-wrapper my-3 rounded-xl overflow-hidden border border-slate-700/70 bg-[#181a20] shadow-md">
+                        <div class="flex items-center justify-between px-4 py-2 bg-[#21252e] border-b border-slate-700/60 text-xs text-slate-400">
+                            <span class="font-mono uppercase tracking-wider text-[11px] font-semibold text-creative-400">${escapeHtml(language)}</span>
+                            <button onclick="copyCodeBlock(this, '${encodedCode}')" class="flex items-center gap-1.5 hover:text-white transition-colors py-1 px-2 rounded-lg hover:bg-white/10">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Copy code</span>
+                            </button>
+                        </div>
+                        <pre class="!m-0 !border-0 !rounded-none !bg-transparent"><code class="hljs language-${escapeHtml(language)}">${highlighted}</code></pre>
+                    </div>
+                `;
+            };
+
+            marked.setOptions({
+                renderer: renderer,
+                breaks: true,
+                gfm: true
+            });
+        }
+
+        // ==========================================
+        // 3. LOCAL STORAGE & SESSION HELPERS
+        // ==========================================
+        function saveSessions() {
+            try {
+                localStorage.setItem(SESSIONS_STORAGE_KEY, JSON.stringify(state.chats));
+                localStorage.setItem(LEGACY_STATE_KEY, JSON.stringify({
+                    chats: state.chats,
+                    persona: state.persona,
+                    theme: state.theme,
+                    memoryEnabled: state.memoryEnabled
+                }));
+                localStorage.setItem(MEMORIES_STORAGE_KEY, JSON.stringify(state.memories));
+                updateMemoryUI();
+            } catch (e) {
+                console.warn('Could not save sessions to localStorage:', e);
+            }
+        }
+
+        function saveToLocalStorage() {
+            saveSessions();
+        }
+
+        function loadFromLocalStorage() {
+            try {
+                // 1. Load custom API key if user set one for self-hosting
+                const savedKey = localStorage.getItem(CUSTOM_API_KEY_STORAGE);
+                if (savedKey) {
+                    state.customApiKey = savedKey;
+                }
+
+                // 2. Load settings and fallback chats from state object
+                const savedState = localStorage.getItem(LEGACY_STATE_KEY);
+                let legacyChats = [];
+                if (savedState) {
+                    const parsed = JSON.parse(savedState);
+                    legacyChats = Array.isArray(parsed.chats) ? parsed.chats : [];
+                    state.persona = parsed.persona || 'visionary';
+                    state.theme = parsed.theme || 'dark';
+                    state.memoryEnabled = parsed.memoryEnabled !== undefined ? parsed.memoryEnabled : true;
+                    document.getElementById('personaSelect').value = state.persona;
+                }
+
+                // 3. Load primary sessions array (creativity_ai_sessions)
+                const savedSessions = localStorage.getItem(SESSIONS_STORAGE_KEY);
+                if (savedSessions) {
+                    const parsedSessions = JSON.parse(savedSessions);
+                    state.chats = Array.isArray(parsedSessions) ? parsedSessions : legacyChats;
+                } else {
+                    state.chats = legacyChats;
+                }
+
+                // Ensure valid structure on every loaded chat
+                state.chats = state.chats.filter(c => c && typeof c === 'object' && Array.isArray(c.messages));
+
+                // 4. Load saved long-term memory facts
+                const savedMemories = localStorage.getItem(MEMORIES_STORAGE_KEY);
+                if (savedMemories) {
+                    const parsedMemories = JSON.parse(savedMemories);
+                    state.memories = Array.isArray(parsedMemories) ? parsedMemories : [];
+                }
+            } catch (e) {
+                console.warn('Could not load from localStorage:', e);
+            }
+        }
+
+        function startNewChat(focusInput = true) {
+            if (state.isGenerating) return;
+            
+            // Reuse existing empty top session if user hasn't typed anything yet
+            if (state.chats.length > 0 && state.chats[0].messages.length === 0) {
+                state.currentChatId = state.chats[0].id;
+                renderHistorySidebar();
+                renderCurrentChat();
+                updateMemoryUI();
+                if (focusInput) document.getElementById('promptInput').focus();
+                return;
+            }
+
+            const newId = 'chat_' + Date.now();
+            const newChat = {
+                id: newId,
+                title: 'New Creative Session',
+                messages: [],
+                updatedAt: Date.now()
+            };
+
+            state.chats.unshift(newChat);
+            state.currentChatId = newId;
+            
+            saveSessions();
+            renderHistorySidebar();
+            renderCurrentChat();
+            updateMemoryUI();
+
+            // Close mobile sidebar if open
+            const sidebar = document.getElementById('sidebar');
+            if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 768) {
+                toggleSidebar();
+            }
+
+            if (focusInput) {
+                document.getElementById('promptInput').focus();
+            }
+        }
+
+        function loadChat(chatId) {
+            if (state.isGenerating) return;
+            const chat = state.chats.find(c => c.id === chatId);
+            if (!chat) return;
+
+            state.currentChatId = chatId;
+            renderHistorySidebar();
+            renderCurrentChat();
+            updateMemoryUI();
+
+            if (window.innerWidth < 768) {
+                const sidebar = document.getElementById('sidebar');
+                if (!sidebar.classList.contains('-translate-x-full')) {
+                    toggleSidebar();
+                }
+            }
+        }
+
+        function deleteChat(event, chatId) {
+            event.stopPropagation();
+            if (state.isGenerating) return;
+
+            state.chats = state.chats.filter(c => c.id !== chatId);
+            if (state.currentChatId === chatId) {
+                if (state.chats.length > 0) {
+                    state.currentChatId = state.chats[0].id;
+                } else {
+                    startNewChat(false);
+                    return;
+                }
+            }
+            saveSessions();
+            renderHistorySidebar();
+            renderCurrentChat();
+            showToast('Session deleted');
+        }
+
+        function clearAllHistory() {
+            if (state.isGenerating) return;
+            state.chats = [];
+            startNewChat(false);
+            showToast('All sessions cleared');
+        }
+
+        // ==========================================
+        // 5. GEMINI API INTEGRATION (DIRECT TRANSCRIPT + LONG-TERM MEMORY)
+        // ==========================================
+        function buildPastChatTranscriptsBlock(maxChars = 12000) {
+            // Get up to 10 most recent past sessions (excluding the active session) that have messages
+            const pastSessions = state.chats
+                .filter(c => c.id !== state.currentChatId && Array.isArray(c.messages) && c.messages.length > 0)
+                .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
+                .slice(0, 10);
+
+            if (pastSessions.length === 0) {
+                return "";
+            }
+
+            let compiledChunks = [];
+            let totalLength = 0;
+
+            for (let i = 0; i < pastSessions.length; i++) {
+                const session = pastSessions[i];
+                const dateLabel = session.updatedAt
+                    ? new Date(session.updatedAt).toLocaleString(undefined, {
+                        month: 'short',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    })
+                    : 'Previous session';
+
+                let sessionHeader = `--- Past Session #${i + 1}: "${session.title}" (${dateLabel}) ---\n`;
+                let turnLines = [];
+
+                // Format each turn in this past session (truncating ultra-long code/essays per turn so all 10 sessions fit cleanly)
+                for (const msg of session.messages) {
+                    const speaker = msg.role === 'user' ? 'User' : 'Creativity AI';
+                    const cleanText = (msg.text || '').trim();
+                    const trimmedMsg = cleanText.length > 900
+                        ? cleanText.slice(0, 900) + '... [truncated]'
+                        : cleanText;
+                    turnLines.push(`${speaker}: ${trimmedMsg}`);
+                }
+
+                const sessionBlock = sessionHeader + turnLines.join('\n');
+                if (totalLength + sessionBlock.length > maxChars) {
+                    const remainingBudget = maxChars - totalLength;
+                    if (remainingBudget > 250) {
+                        compiledChunks.push(sessionBlock.slice(0, remainingBudget) + '\n... [earlier session text truncated]');
+                    }
+                    break;
+                }
+
+                compiledChunks.push(sessionBlock);
+                totalLength += sessionBlock.length + 2;
+            }
+
+            return compiledChunks.join('\n\n');
+        }
+
+        function buildSystemInstructionWithMemory() {
+            const basePersona = PERSONAS[state.persona] || PERSONAS.visionary;
+            if (!state.memoryEnabled) {
+                return basePersona;
+            }
+
+            const pastTranscripts = buildPastChatTranscriptsBlock(12000);
+            const hasSavedMemories = state.memories.length > 0;
+            const hasPastChats = pastTranscripts.length > 0;
+
+            if (!hasSavedMemories && !hasPastChats) {
+                return basePersona;
+            }
+
+            let memoryDirective = `\n\n========================================\nCROSS-CHAT MEMORY & PAST CONVERSATION ARCHIVE\n========================================\n`;
+            memoryDirective += `CRITICAL INSTRUCTION: You have full, persistent memory of the user's previous chat sessions and saved facts below. When the user asks about past chats, earlier conversations, what they talked about last time, or anything mentioned in previous sessions, directly reference and recall the exact details from the Past Chat History and Saved Memories below. Never say you cannot remember past chats or that each session starts fresh.\n`;
+
+            if (hasSavedMemories) {
+                const factsList = state.memories
+                    .map((m, idx) => `${idx + 1}. ${m.fact}`)
+                    .join('\n');
+                memoryDirective += `\n[SAVED LONG-TERM MEMORIES]\n${factsList}\n`;
+            }
+
+            if (hasPastChats) {
+                memoryDirective += `\n[VERBATIM PAST CHAT HISTORY (MOST RECENT SESSIONS)]\n${pastTranscripts}\n`;
+            }
+
+            return basePersona + memoryDirective;
+        }
+
+        function cleanJsonMarkdown(rawText) {
+            if (!rawText) return "";
+            return rawText
+                .replace(/^```(?:json)?\s*/i, '')
+                .replace(/\s*```$/i, '')
+                .trim();
+        }
+
+        async function extractAndSaveMemories(userText, aiText) {
+            if (!state.memoryEnabled) return;
+            const activeKey = getEffectiveApiKey();
+
+            const existingFacts = state.memories.map(m => m.fact);
+            const extractionPrompt = `You are a background memory extraction module for Creativity AI.
+Analyze the latest conversation turn and extract any durable facts, user preferences, names, creative style choices, or ongoing project details worth remembering across future chat sessions.
+
+Existing saved memories:
+${existingFacts.length > 0 ? existingFacts.map(f => `- ${f}`).join('\n') : '(None yet)'}
+
+Latest User Message:
+"""${userText}"""
+
+Latest AI Response:
+"""${aiText.slice(0, 800)}"""
+
+Rules:
+1. Extract useful facts, names, preferences, or project topics (e.g., "User's name is Alex", "User is building a website for Creativity AI", "User likes sci-fi worldbuilding").
+2. Do NOT duplicate facts already covered in Existing saved memories.
+3. Keep each memory concise (1 short sentence).
+4. Return ONLY a raw JSON object (no markdown fences) matching:
+{"newMemories": ["fact 1"]}
+If nothing new should be saved, return: {"newMemories": []}`;
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${activeKey}`;
+            const payload = {
+                contents: [{ role: 'user', parts: [{ text: extractionPrompt }] }],
+                generationConfig: {
+                    temperature: 0.2,
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            newMemories: {
+                                type: "ARRAY",
+                                items: { type: "STRING" }
+                            }
+                        },
+                        required: ["newMemories"]
+                    }
+                }
+            };
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) return;
+
+                const data = await response.json();
+                const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!rawText) return;
+
+                const cleaned = cleanJsonMarkdown(rawText);
+                const parsed = JSON.parse(cleaned);
+                const extracted = Array.isArray(parsed.newMemories) ? parsed.newMemories : [];
+
+                let addedCount = 0;
+                extracted.forEach(fact => {
+                    const cleanFact = (fact || '').trim();
+                    if (!cleanFact) return;
+                    const alreadyExists = state.memories.some(
+                        m => m.fact.toLowerCase() === cleanFact.toLowerCase()
+                    );
+                    if (!alreadyExists) {
+                        state.memories.unshift({
+                            id: 'mem_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                            fact: cleanFact,
+                            createdAt: Date.now(),
+                            source: 'auto'
+                        });
+                        addedCount++;
+                    }
+                });
+
+                if (addedCount > 0) {
+                    if (state.memories.length > 50) {
+                        state.memories = state.memories.slice(0, 50);
+                    }
+                    saveSessions();
+                    updateMemoryUI(true);
+                    showToast('✨ Memory updated', 'sparkles');
+                }
+            } catch (e) {
+                // Silent fallback: verbatim past chat transcripts already guarantee cross-chat recall
+            }
+        }
+
+        async function fetchGeminiWithBackoff(contents, systemInstructionText) {
+            const activeKey = getEffectiveApiKey();
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${activeKey}`;
+            
+            const payload = {
+                contents: contents,
+                systemInstruction: {
+                    parts: [{ text: systemInstructionText }]
+                },
+                generationConfig: {
+                    temperature: 0.85,
+                    topP: 0.95
+                }
+            };
+
+            const delays = [1000, 2000, 4000, 8000, 16000];
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        const errData = await response.json().catch(() => ({}));
+                        const errMsg = errData?.error?.message || `HTTP error ${response.status}`;
+                        const err = new Error(errMsg);
+                        err.status = response.status;
+                        throw err;
+                    }
+
+                    const data = await response.json();
+                    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (!reply) {
+                        throw new Error('Empty response from model');
+                    }
+                    return reply;
+                } catch (err) {
+                    // Don't retry invalid API key errors
+                    if (err.status === 400 || err.status === 403) {
+                        throw err;
+                    }
+                    if (attempt === delays.length) {
+                        throw err;
+                    }
+                    await new Promise(resolve => setTimeout(resolve, delays[attempt]));
+                }
+            }
+        }
+
+        async function sendMessage(customPrompt = null) {
+            if (state.isGenerating) return;
+
+            const input = document.getElementById('promptInput');
+            const text = (customPrompt !== null ? customPrompt : input.value).trim();
+            if (!text) return;
+
+            const chat = getCurrentChat();
+            if (!chat) return;
+
+            // Reset input UI
+            if (customPrompt === null) {
+                input.value = '';
+                input.style.height = 'auto';
+            }
+
+            // Update chat title on first message
+            if (chat.messages.length === 0) {
+                chat.title = text.length > 36 ? text.substring(0, 36) + '...' : text;
+                document.getElementById('currentChatTitle').textContent = chat.title;
+                document.getElementById('welcomeScreen').classList.add('hidden');
+                document.getElementById('quickChipsBar').classList.remove('hidden');
+            }
+
+            // Add user message & immediately persist to localStorage
+            chat.messages.push({ role: 'user', text });
+            chat.updatedAt = Date.now();
+            appendMessageElement('user', text, chat.messages.length - 1);
+            renderHistorySidebar();
+            saveSessions();
+            scrollToBottom();
+
+            // Lock UI and show typing indicator
+            setGeneratingState(true);
+            appendTypingIndicator();
+
+            try {
+                // Build multi-turn conversation history for Gemini API
+                const apiContents = chat.messages.map(m => ({
+                    role: m.role === 'user' ? 'user' : 'model',
+                    parts: [{ text: m.text }]
+                }));
+
+                const systemPrompt = buildSystemInstructionWithMemory();
+                const aiResponseText = await fetchGeminiWithBackoff(apiContents, systemPrompt);
+
+                removeTypingIndicator();
+                chat.messages.push({ role: 'model', text: aiResponseText });
+                chat.updatedAt = Date.now();
+                saveSessions();
+                renderCurrentChat();
+
+                // Run background memory extraction without blocking the UI
+                extractAndSaveMemories(text, aiResponseText);
+            } catch (error) {
+                removeTypingIndicator();
+                let errorMsg = "I encountered a temporary creative block connecting to the Gemini network. Please try sending your spark again!";
+                if (error && (error.status === 400 || error.status === 403 || (error.message && error.message.toLowerCase().includes('api key')))) {
+                    errorMsg = "⚠️ **API Key Required for Standalone Website Hosting:** If you are hosting Creativity AI on your own website, click the **Key icon (<i class='fa-solid fa-key'></i>)** in the top bar to add your free Google Gemini API key.";
+                }
+                chat.messages.push({ role: 'model', text: errorMsg });
+                saveSessions();
+                renderCurrentChat();
+            } finally {
+                setGeneratingState(false);
+            }
+        }
+
+        async function regenerateLastResponse() {
+            if (state.isGenerating) return;
+            const chat = getCurrentChat();
+            if (!chat || chat.messages.length < 2) return;
+
+            // Remove last model response
+            if (chat.messages[chat.messages.length - 1].role === 'model') {
+                chat.messages.pop();
+            }
+            const lastUserMsg = chat.messages[chat.messages.length - 1];
+            if (!lastUserMsg || lastUserMsg.role !== 'user') return;
+
+            saveSessions();
+            renderCurrentChat();
+            setGeneratingState(true);
+            appendTypingIndicator();
+
+            try {
+                const apiContents = chat.messages.map(m => ({
+                    role: m.role === 'user' ? 'user' : 'model',
+                    parts: [{ text: m.text }]
+                }));
+                const systemPrompt = buildSystemInstructionWithMemory();
+                const aiResponseText = await fetchGeminiWithBackoff(apiContents, systemPrompt);
+
+                removeTypingIndicator();
+                chat.messages.push({ role: 'model', text: aiResponseText });
+                chat.updatedAt = Date.now();
+                saveSessions();
+                renderCurrentChat();
+            } catch (error) {
+                removeTypingIndicator();
+                chat.messages.push({ role: 'model', text: "Could not regenerate response right now. Please try again." });
+                saveSessions();
+                renderCurrentChat();
+            } finally {
+                setGeneratingState(false);
+            }
+        }
+
+        // ==========================================
+        // 6. MEMORY MANAGER, BACKUP & API KEY UI
+        // ==========================================
+        function openMemoryModal() {
+            const modal = document.getElementById('memoryModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            updateMemoryUI();
+            renderMemoryList();
+        }
+
+        function closeMemoryModal() {
+            const modal = document.getElementById('memoryModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleMemoryEnabled() {
+            state.memoryEnabled = !state.memoryEnabled;
+            saveSessions();
+            updateMemoryUI();
+            renderMemoryList();
+            showToast(state.memoryEnabled ? 'Cross-Chat Memory enabled' : 'Cross-Chat Memory paused');
+        }
+
+        function addManualMemory() {
+            const input = document.getElementById('customMemoryInput');
+            const fact = input.value.trim();
+            if (!fact) return;
+
+            state.memories.unshift({
+                id: 'mem_' + Date.now(),
+                fact: fact,
+                createdAt: Date.now(),
+                source: 'manual'
+            });
+            input.value = '';
+            saveSessions();
+            updateMemoryUI(true);
+            renderMemoryList();
+            showToast('✨ Memory saved', 'sparkles');
+        }
+
+        function deleteMemory(memId) {
+            state.memories = state.memories.filter(m => m.id !== memId);
+            saveSessions();
+            updateMemoryUI();
+            renderMemoryList();
+            showToast('Memory removed');
+        }
+
+        function clearAllMemories() {
+            if (state.memories.length === 0) return;
+            state.memories = [];
+            saveSessions();
+            updateMemoryUI();
+            renderMemoryList();
+            showToast('All saved memories cleared');
+        }
+
+        function exportMemoryBackup() {
+            const backupPayload = {
+                app: "Creativity AI",
+                version: 2,
+                exportedAt: new Date().toISOString(),
+                sessions: state.chats,
+                memories: state.memories
+            };
+            const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `creativity-ai-memory-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Backup exported!');
+        }
+
+        function triggerImportBackup() {
+            document.getElementById('importBackupInput').click();
+        }
+
+        function handleImportBackup(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    const importedSessions = Array.isArray(parsed.sessions) ? parsed.sessions : (Array.isArray(parsed.chats) ? parsed.chats : []);
+                    const importedMemories = Array.isArray(parsed.memories) ? parsed.memories : [];
+
+                    // Merge sessions without duplicate IDs
+                    const existingIds = new Set(state.chats.map(c => c.id));
+                    importedSessions.forEach(s => {
+                        if (s && s.id && Array.isArray(s.messages) && !existingIds.has(s.id)) {
+                            state.chats.push(s);
+                        }
+                    });
+                    state.chats.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+                    // Merge memories without duplicate facts
+                    const existingFacts = new Set(state.memories.map(m => m.fact.toLowerCase()));
+                    importedMemories.forEach(m => {
+                        if (m && m.fact && !existingFacts.has(m.fact.toLowerCase())) {
+                            state.memories.push(m);
+                        }
+                    });
+
+                    saveSessions();
+                    renderHistorySidebar();
+                    if (state.chats.length > 0) {
+                        loadChat(state.chats[0].id);
+                    }
+                    renderMemoryList();
+                    showToast(`Restored ${importedSessions.length} chats & ${importedMemories.length} memories!`);
+                } catch (err) {
+                    showToast('Invalid backup JSON file');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function openApiKeyModal() {
+            const modal = document.getElementById('apiKeyModal');
+            const input = document.getElementById('customApiKeyInput');
+            input.value = state.customApiKey || '';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeApiKeyModal() {
+            const modal = document.getElementById('apiKeyModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveCustomApiKey() {
+            const val = document.getElementById('customApiKeyInput').value.trim();
+            state.customApiKey = val;
+            try {
+                if (val) {
+                    localStorage.setItem(CUSTOM_API_KEY_STORAGE, val);
+                } else {
+                    localStorage.removeItem(CUSTOM_API_KEY_STORAGE);
+                }
+            } catch (e) {}
+            updateApiKeyUI();
+            closeApiKeyModal();
+            showToast(val ? 'Gemini API Key saved!' : 'Custom API Key cleared');
+        }
+
+        function clearCustomApiKey() {
+            document.getElementById('customApiKeyInput').value = '';
+            saveCustomApiKey();
+        }
+
+        function updateApiKeyUI() {
+            const dot = document.getElementById('apiKeyStatusDot');
+            if (dot) {
+                if (state.customApiKey && state.customApiKey.trim().length > 0) {
+                    dot.classList.remove('hidden');
+                } else {
+                    dot.classList.add('hidden');
+                }
+            }
+        }
+
+        function updateMemoryUI(pulse = false) {
+            const memCount = state.memories.length;
+            const pastChatsCount = state.chats.filter(c => c.id !== state.currentChatId && c.messages && c.messages.length > 0).length;
+            const totalSavedChats = state.chats.filter(c => c.messages && c.messages.length > 0).length;
+
+            const headerBadge = document.getElementById('headerMemoryBadge');
+            const sidebarBadge = document.getElementById('sidebarMemoryBadge');
+            const headerIcon = document.getElementById('headerMemoryIcon');
+            const headerBtn = document.getElementById('headerMemoryBtn');
+            const memoryActivePill = document.getElementById('memoryActivePill');
+            const memoryActiveSummary = document.getElementById('memoryActiveSummary');
+            const memoryActiveDot = document.getElementById('memoryActiveDot');
+            const indexedChatsCountBadge = document.getElementById('indexedChatsCountBadge');
+
+            if (headerBadge) headerBadge.textContent = memCount;
+            if (sidebarBadge) sidebarBadge.textContent = memCount;
+            if (indexedChatsCountBadge) indexedChatsCountBadge.textContent = `${Math.min(pastChatsCount, 10)} past ${pastChatsCount === 1 ? 'chat' : 'chats'}`;
+
+            if (memoryActiveSummary) {
+                if (state.memoryEnabled) {
+                    memoryActiveSummary.textContent = `Memory Active (${pastChatsCount} past ${pastChatsCount === 1 ? 'chat' : 'chats'} & ${memCount} ${memCount === 1 ? 'memory' : 'memories'})`;
+                    if (memoryActivePill) {
+                        memoryActivePill.className = 'hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20 transition-colors shrink-0';
+                    }
+                    if (memoryActiveDot) {
+                        memoryActiveDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse';
+                    }
+                } else {
+                    memoryActiveSummary.textContent = `Memory Paused (${totalSavedChats} chats stored)`;
+                    if (memoryActivePill) {
+                        memoryActivePill.className = 'hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-500/10 text-slate-500 dark:text-slate-400 border border-slate-500/20 hover:bg-slate-500/20 transition-colors shrink-0';
+                    }
+                    if (memoryActiveDot) {
+                        memoryActiveDot.className = 'w-1.5 h-1.5 rounded-full bg-slate-400';
+                    }
+                }
+            }
+
+            if (headerIcon) {
+                headerIcon.className = state.memoryEnabled
+                    ? 'fa-solid fa-brain text-creative-500'
+                    : 'fa-solid fa-brain text-slate-400';
+            }
+
+            if (pulse && headerBtn) {
+                headerBtn.classList.add('ring-2', 'ring-creative-500');
+                setTimeout(() => {
+                    headerBtn.classList.remove('ring-2', 'ring-creative-500');
+                }, 1800);
+            }
+
+            // Sync modal toggle button state
+            const toggleBtn = document.getElementById('memoryToggleBtn');
+            const toggleKnob = document.getElementById('memoryToggleKnob');
+            const statusPill = document.getElementById('memoryStatusPill');
+            if (toggleBtn && toggleKnob && statusPill) {
+                if (state.memoryEnabled) {
+                    toggleBtn.className = 'w-11 h-6 rounded-full bg-creative-600 relative transition-colors focus:outline-none';
+                    toggleKnob.className = 'block w-4 h-4 rounded-full bg-white shadow-xs transform translate-x-6 transition-transform';
+                    statusPill.textContent = 'Active';
+                    statusPill.className = 'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
+                } else {
+                    toggleBtn.className = 'w-11 h-6 rounded-full bg-slate-300 dark:bg-slate-700 relative transition-colors focus:outline-none';
+                    toggleKnob.className = 'block w-4 h-4 rounded-full bg-white shadow-xs transform translate-x-1 transition-transform';
+                    statusPill.textContent = 'Paused';
+                    statusPill.className = 'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-500/15 text-slate-500 dark:text-slate-400';
+                }
+            }
+        }
+
+        function renderMemoryList() {
+            const container = document.getElementById('memoryListContainer');
+            if (!container) return;
+
+            if (state.memories.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 px-4">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800/80 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                            <i class="fa-solid fa-sparkles text-lg"></i>
+                        </div>
+                        <p class="text-sm font-medium text-slate-700 dark:text-slate-300">No saved memories yet</p>
+                        <p class="text-xs text-slate-400 mt-1 max-w-xs mx-auto">
+                            As you chat with Creativity AI, key preferences, facts, and project details will automatically appear here.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = state.memories.map(mem => {
+                const dateStr = new Date(mem.createdAt).toLocaleDateString(undefined, {
+                    month: 'short',
+                    day: 'numeric'
+                });
+                const sourceBadge = mem.source === 'manual'
+                    ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-500 font-medium">Custom</span>'
+                    : '<span class="text-[10px] px-1.5 py-0.5 rounded bg-creative-500/10 text-creative-500 font-medium">Learned</span>';
+
+                return `
+                    <div class="group flex items-start justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-[#1b1f2b] border border-slate-200/80 dark:border-slate-800/90 hover:border-creative-500/40 transition-colors">
+                        <div class="flex-1 min-w-0">
+                            <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed break-words">${escapeHtml(mem.fact)}</p>
+                            <div class="flex items-center gap-2 mt-1.5">
+                                ${sourceBadge}
+                                <span class="text-[10px] text-slate-400">${dateStr}</span>
+                            </div>
+                        </div>
+                        <button onclick="deleteMemory('${mem.id}')" title="Forget this memory" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors shrink-0">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 7. INTERACTION & UTILITY FUNCTIONS
+        // ==========================================
+        function renderHistorySidebar() {
+            const list = document.getElementById('historyList');
+            list.innerHTML = '';
+
+            state.chats.forEach(chat => {
+                const isActive = chat.id === state.currentChatId;
+                const item = document.createElement('div');
+                item.onclick = () => loadChat(chat.id);
+                item.className = `group flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer text-sm transition-all ${
+                    isActive 
+                        ? 'bg-creative-500/10 text-creative-600 dark:text-creative-300 font-medium border border-creative-500/20' 
+                        : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#1f2430]'
+                }`;
+
+                item.innerHTML = `
+                    <div class="flex items-center gap-2.5 truncate pr-2">
+                        <i class="fa-regular fa-message text-xs ${isActive ? 'text-creative-500' : 'text-slate-400'}"></i>
+                        <span class="truncate">${escapeHtml(chat.title)}</span>
+                    </div>
+                    <button onclick="deleteChat(event, '${chat.id}')" title="Delete" class="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-rose-500 p-1 rounded-lg transition-opacity">
+                        <i class="fa-solid fa-xmark text-xs"></i>
+                    </button>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function renderCurrentChat() {
+            const chat = state.chats.find(c => c.id === state.currentChatId);
+            const welcomeScreen = document.getElementById('welcomeScreen');
+            const messagesList = document.getElementById('messagesList');
+            const quickChipsBar = document.getElementById('quickChipsBar');
+            const titleEl = document.getElementById('currentChatTitle');
+
+            if (!chat) return;
+            titleEl.textContent = chat.title;
+
+            if (chat.messages.length === 0) {
+                welcomeScreen.classList.remove('hidden');
+                messagesList.innerHTML = '';
+                quickChipsBar.classList.add('hidden');
+            } else {
+                welcomeScreen.classList.add('hidden');
+                quickChipsBar.classList.remove('hidden');
+                messagesList.innerHTML = '';
+
+                chat.messages.forEach((msg, index) => {
+                    appendMessageElement(msg.role, msg.text, index);
+                });
+                scrollToBottom();
+            }
+        }
+
+        function appendMessageElement(role, text, index) {
+            const messagesList = document.getElementById('messagesList');
+            const wrapper = document.createElement('div');
+
+            if (role === 'user') {
+                wrapper.className = 'flex justify-end';
+                wrapper.innerHTML = `
+                    <div class="max-w-[85%] sm:max-w-[75%] rounded-2xl rounded-tr-sm px-4 py-3 bg-gradient-to-br from-creative-600 to-indigo-600 text-white shadow-md shadow-creative-500/10 text-sm sm:text-base leading-relaxed whitespace-pre-wrap">${escapeHtml(text)}</div>
+                `;
+            } else {
+                wrapper.className = 'flex items-start gap-3 sm:gap-4 group';
+                const parsedHtml = marked.parse(text);
+                const encodedText = encodeURIComponent(text);
+
+                wrapper.innerHTML = `
+                    <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-500 via-creative-500 to-pink-500 flex items-center justify-center text-white shrink-0 mt-0.5 shadow-sm">
+                        <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">Creativity AI</span>
+                        </div>
+                        <div class="prose-custom text-sm sm:text-base text-slate-800 dark:text-slate-200 break-words">
+                            ${parsedHtml}
+                        </div>
+                        <div class="flex items-center gap-2 mt-2 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                            <button onclick="copyRawText('${encodedText}')" class="text-xs text-slate-400 hover:text-creative-500 py-1 px-2 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-800 flex items-center gap-1.5 transition-colors">
+                                <i class="fa-regular fa-copy"></i> Copy
+                            </button>
+                            ${index === getCurrentChat()?.messages.length - 1 ? `
+                            <button onclick="regenerateLastResponse()" class="text-xs text-slate-400 hover:text-creative-500 py-1 px-2 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-800 flex items-center gap-1.5 transition-colors">
+                                <i class="fa-solid fa-rotate-right"></i> Regenerate
+                            </button>` : ''}
+                        </div>
+                    </div>
+                `;
+            }
+
+            messagesList.appendChild(wrapper);
+        }
+
+        function appendTypingIndicator() {
+            const messagesList = document.getElementById('messagesList');
+            const loader = document.createElement('div');
+            loader.id = 'typingIndicator';
+            loader.className = 'flex items-start gap-3 sm:gap-4';
+            loader.innerHTML = `
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-500 via-creative-500 to-pink-500 flex items-center justify-center text-white shrink-0 animate-pulse">
+                    <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+                </div>
+                <div class="bg-white dark:bg-[#161922] border border-slate-200/80 dark:border-slate-800 rounded-2xl rounded-tl-sm px-4 py-3.5 flex items-center gap-1.5 shadow-xs">
+                    <span class="w-2 h-2 rounded-full bg-creative-500 typing-dot"></span>
+                    <span class="w-2 h-2 rounded-full bg-blue-500 typing-dot"></span>
+                    <span class="w-2 h-2 rounded-full bg-pink-500 typing-dot"></span>
+                </div>
+            `;
+            messagesList.appendChild(loader);
+            scrollToBottom();
+        }
+
+        function removeTypingIndicator() {
+            const loader = document.getElementById('typingIndicator');
+            if (loader) loader.remove();
+        }
+
+        function getCurrentChat() {
+            return state.chats.find(c => c.id === state.currentChatId);
+        }
+
+        function setGeneratingState(isGen) {
+            state.isGenerating = isGen;
+            const sendBtn = document.getElementById('sendBtn');
+            const sendIcon = document.getElementById('sendIcon');
+            sendBtn.disabled = isGen;
+            if (isGen) {
+                sendIcon.className = 'fa-solid fa-spinner fa-spin text-sm';
+            } else {
+                sendIcon.className = 'fa-solid fa-paper-plane text-sm';
+            }
+        }
+
+        function useSuggestion(promptText) {
+            sendMessage(promptText);
+        }
+
+        function inspireMe() {
+            const randomPrompt = RANDOM_SPARKS[Math.floor(Math.random() * RANDOM_SPARKS.length)];
+            const input = document.getElementById('promptInput');
+            input.value = randomPrompt;
+            autoResizeTextarea(input);
+            input.focus();
+        }
+
+        function updatePersona() {
+            state.persona = document.getElementById('personaSelect').value;
+            saveToLocalStorage();
+            showToast('Creative mode updated');
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            
+            if (window.innerWidth < 768) {
+                sidebar.classList.toggle('-translate-x-full');
+                overlay.classList.toggle('hidden');
+            } else {
+                sidebar.classList.toggle('hidden');
+            }
+        }
+
+        function toggleTheme() {
+            state.theme = state.theme === 'dark' ? 'light' : 'dark';
+            applyTheme(state.theme);
+            saveToLocalStorage();
+        }
+
+        function applyTheme(theme) {
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            const text = document.getElementById('themeText');
+
+            if (theme === 'dark') {
+                html.classList.add('dark');
+                icon.className = 'fa-solid fa-sun text-amber-400';
+                text.textContent = 'Light Mode';
+            } else {
+                html.classList.remove('dark');
+                icon.className = 'fa-solid fa-moon text-creative-600';
+                text.textContent = 'Dark Mode';
+            }
+        }
+
+        function autoResizeTextarea(el) {
+            el.style.height = 'auto';
+            el.style.height = Math.min(el.scrollHeight, 160) + 'px';
+        }
+
+        function handleKeyDown(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        }
+
+        function scrollToBottom() {
+            const container = document.getElementById('chatContainer');
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function copyTextToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Copied to clipboard!');
+            } catch (err) {
+                showToast('Failed to copy');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function copyRawText(encodedText) {
+            copyTextToClipboard(decodeURIComponent(encodedText));
+        }
+
+        function copyCodeBlock(btn, encodedCode) {
+            const code = decodeURIComponent(encodedCode);
+            copyTextToClipboard(code);
+            const span = btn.querySelector('span');
+            const originalText = span.textContent;
+            span.textContent = 'Copied!';
+            setTimeout(() => {
+                span.textContent = originalText;
+            }, 2000);
+        }
+
+        function exportCurrentChat() {
+            const chat = getCurrentChat();
+            if (!chat || chat.messages.length === 0) {
+                showToast('Nothing to copy yet');
+                return;
+            }
+            const formatted = chat.messages
+                .map(m => `${m.role === 'user' ? 'You' : 'Creativity AI'}:\n${m.text}`)
+                .join('\n\n---\n\n');
+            copyTextToClipboard(formatted);
+        }
+
+        let toastTimeout;
+        function showToast(msg, type = 'check') {
+            const toast = document.getElementById('toast');
+            const toastIcon = document.getElementById('toastIcon');
+            document.getElementById('toastMessage').textContent = msg;
+            if (toastIcon) {
+                toastIcon.className = type === 'sparkles'
+                    ? 'fa-solid fa-wand-magic-sparkles text-creative-400 dark:text-creative-600'
+                    : 'fa-solid fa-check-circle text-emerald-400 dark:text-emerald-600';
+            }
+            toast.classList.remove('opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2400);
+        }
+    </script>
+</body>
+</html>
