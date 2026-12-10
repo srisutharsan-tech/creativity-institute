@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ChessMaster Academy — play chess, practise tactics and improve your game.">
+  <title>ChessMaster Academy | Creativity Institute</title>
+  <link rel="stylesheet" href="chess.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.13.4/chess.min.js" defer></script>
+  <script src="chess.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">CREATIVITY <span>INSTITUTE</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="a.html">About</a>
+      <a href="cl.html">Creativity Labs</a>
+      <a class="active" href="chess.html">Chess Academy</a>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">THINK · PLAN · PLAY</p>
+        <h1>ChessMaster <span>Academy</span></h1>
+        <p class="hero-copy">Build your chess skills one move at a time. Play a friend on this device or practise against a computer opponent.</p>
+      </div>
+      <div class="hero-mark" aria-hidden="true">♞</div>
+    </section>
+
+    <section class="game-layout" aria-label="Chess game">
+      <div class="board-panel">
+        <div class="board-topline"><span id="turnLabel">White to move</span><span class="live-dot">● READY</span></div>
+        <div id="chessboard" class="chessboard" role="grid" aria-label="Chess board"></div>
+        <div class="board-bottomline"><span>♔ White</span><span>Black ♚</span></div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="panel-card">
+          <p class="eyebrow">NEW GAME</p>
+          <h2>Choose your match</h2>
+          <label for="mode">Game mode</label>
+          <select id="mode">
+            <option value="bot">Play vs Computer</option>
+            <option value="local">Two players · same device</option>
+          </select>
+          <label for="difficulty">Computer level</label>
+          <select id="difficulty">
+            <option value="beginner">Beginner</option>
+            <option value="intermediate" selected>Intermediate</option>
+            <option value="advanced">Advanced (stronger move choices)</option>
+          </select>
+          <label for="side">Your colour</label>
+          <select id="side">
+            <option value="w">White</option>
+            <option value="b">Black</option>
+          </select>
+          <button id="newGame" class="primary-btn">Start new game</button>
+          <button id="flipBoard" class="secondary-btn">↻ Flip board</button>
+        </div>
+        <div class="panel-card status-card">
+          <p class="eyebrow">GAME STATUS</p>
+          <h2 id="statusTitle">Ready to play</h2>
+          <p id="statusText" aria-live="polite">Select your settings and start a game.</p>
+          <div class="move-count"><span>Moves played</span><strong id="moveCount">0</strong></div>
+        </div>
+        <div class="panel-card">
+          <div class="moves-heading"><div><p class="eyebrow">GAME RECORD</p><h2>Move history</h2></div><button id="undoMove" class="text-btn">Undo</button></div>
+          <ol id="moveList" class="move-list"><li class="empty-moves">Moves will appear here.</li></ol>
+        </div>
+      </aside>
+    </section>
+
+    <section class="features">
+      <article><span>♟</span><h3>Learn by playing</h3><p>Practise legal moves and understand how each piece travels.</p></article>
+      <article><span>♜</span><h3>Choose your challenge</h3><p>Try three computer settings and work towards better decisions.</p></article>
+      <article><span>♛</span><h3>Review your moves</h3><p>Use the move list and undo button to review your game.</p></article>
+    </section>
+    <p class="notice">This first version supports games against a simple in-browser computer opponent and two-player games on one device. Online multiplayer, real user accounts, saved profiles and a full-strength chess engine need a secure backend and are not included yet.</p>
+  </main>
+  <footer>© Creativity Institute · ChessMaster Academy</footer>
+</body>
+</html>
