@@ -1,6 +1,41 @@
 (() => {
   const boardEl = document.getElementById('chessboard');
   if (!boardEl) return;
+
+  function showLoadError(message) {
+    boardEl.innerHTML = '';
+    const notice = document.createElement('div');
+    notice.className = 'board-error';
+    notice.textContent = message;
+    boardEl.appendChild(notice);
+  }
+
+  function loadEngine(urls) {
+    return new Promise((resolve, reject) => {
+      if (typeof window.Chess === 'function') return resolve();
+      const tryNext = () => {
+        const url = urls.shift();
+        if (!url) return reject(new Error('Chess engine could not be loaded.'));
+        const script = document.createElement('script');
+        script.src = url;
+        script.onload = () => typeof window.Chess === 'function'
+          ? resolve()
+          : tryNext();
+        script.onerror = tryNext;
+        document.head.appendChild(script);
+      };
+      tryNext();
+    });
+  }
+
+  loadEngine([
+    'https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.13.4/chess.min.js',
+    'https://cdn.jsdelivr.net/npm/chess.js@0.13.4/chess.min.js'
+  ]).then(startChessApp).catch(() => {
+    showLoadError('The chess engine could not load. Please check your internet connection and refresh this page.');
+  });
+
+  function startChessApp() {
   const game = new Chess();
   const pieces = { w:{k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'}, b:{k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'} };
   const files = 'abcdefgh';
@@ -86,4 +121,5 @@
   $('mode').addEventListener('change',()=>{$('difficulty').disabled=$('mode').value==='local';$('side').disabled=$('mode').value==='local';});
   $('difficulty').disabled=false;
   startGame();
+  }
 })();
